@@ -254,7 +254,6 @@ html[dir="rtl"] .wbub .tm, html[dir="rtl"] .exp, html[dir="rtl"] .price-figure .
 html[dir="rtl"] table.freight td.price, html[dir="rtl"] .rpr{ direction:ltr; unicode-bidi:isolate; }
 html[dir="rtl"] .hero-ctas, html[dir="rtl"] .footer-contacts, html[dir="rtl"] .trust-strip .wrap{ text-align:right; }
 html[dir="rtl"] .nav{ padding-right:0; }
-.nav-toggle{ display:none; }
 
 /* ============ HERO ============ */
 
@@ -1559,6 +1558,22 @@ table.rm-table td.total{ font-weight:800; color:#0e5a45; }
 .footer-badges a.fb:hover{ background:rgba(255,255,255,.1); }
 .copyright{ text-align:center; padding-block:20px; font-size:11.5px; color:var(--text-muted); background:var(--bg); }
 
+
+/* mobile hamburger */
+.nav-toggle{ display:none; width:40px; height:40px; border:1px solid var(--border); border-radius:10px; background:var(--surface); cursor:pointer; align-items:center; justify-content:center; padding:0; flex:0 0 auto; }
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{ display:block; width:18px; height:2px; background:var(--text); border-radius:2px; position:relative; content:""; transition:transform .2s, background .2s; }
+.nav-toggle span::before{ position:absolute; top:-6px; left:0; }
+.nav-toggle span::after{ position:absolute; top:6px; left:0; }
+.topbar.open .nav-toggle span{ background:transparent; }
+.topbar.open .nav-toggle span::before{ top:0; transform:rotate(45deg); }
+.topbar.open .nav-toggle span::after{ top:0; transform:rotate(-45deg); }
+@media (max-width:860px){
+  .nav-toggle{ display:flex; }
+  .topbar.open .nav{ display:flex; flex-direction:column; gap:0; position:absolute; left:0; right:0; top:100%; background:var(--surface); border-bottom:1px solid var(--border); box-shadow:var(--shadow); padding:6px 14px 12px; max-height:calc(100vh - 70px); overflow-y:auto; }
+  .topbar.open .nav li{ border-top:1px solid var(--border); }
+  .topbar.open .nav li:first-child{ border-top:0; }
+  .topbar.open .nav a{ display:block; padding:14px 4px; font-size:16px; border-bottom:0; }
+}
 /* ============ RESPONSIVE ============ */
 @media (max-width:860px){
   .nav{ display:none; }
@@ -1643,9 +1658,15 @@ table.rm-table td.total{ font-weight:800; color:#0e5a45; }
       <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1s-.7.8-.9 1c-.1.2-.3.2-.6.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.6-.4Z"/></svg>
       <span data-i18n="cta_whatsapp">WhatsApp Us</span>
     </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   </div>
 </header>
 
+<script>
+(function(){var t=document.querySelector('.topbar'),b=t&&t.querySelector('.nav-toggle');if(!b)return;
+b.addEventListener('click',function(){var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+t.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
 <!-- ============ HERO ============ -->
 <div id="top"></div>
 <section class="showcase" id="showcase" aria-label="Available cars">
